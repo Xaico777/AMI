@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AMI ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(#87CEEB, #B0E0E6);
+      height: 100vh;
+    }
+
+    .campo {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(#4CAF50, #2E8B57);
+    }
+
+    .flor {
+      position: absolute;
+      bottom: 0;
+      width: 40px;
+      height: 40px;
+      background: yellow;
+      border-radius: 50%;
+    }
+
+    .flor::before,
+    .flor::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: yellow;
+      border-radius: 50%;
+    }
+
+    .flor::before {
+      top: -25px;
+      left: 0;
+    }
+
+    .flor::after {
+      top: 0;
+      left: -25px;
+    }
+
+    .mensaje {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 1.2em;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: aparecer 0.8s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translate(-50%, -20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .titulo {
+      position: absolute;
+      top: 30px;
+      width: 100%;
+      text-align: center;
+      font-size: 2.5em;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .indicacion {
+      position: absolute;
+      top: 90px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body onclick="registrarClick()">
+
+  <div class="titulo">AMI 💛</div>
+  <div class="indicacion">Haz click en el cielo…</div>
+
+  <div class="campo"></div>
+
+  <script>
+    let clicks = 0;
+
+    const mensajes = [
+      'Eres lo más bonito que me pasó ✨',
+      'Tu sonrisa ilumina mis días 🌻',
+      'Gracias por existir 💛',
+      'Cada click es un recuerdo contigo 💫',
+      'Te elegiría mil veces 🌼',
+      'Esto es solo para ti, AMI 💕'
+    ];
+
+    function registrarClick() {
+      clicks++;
+
+      crearFlor();
+
+      if (clicks % 3 === 0) {
+        mostrarMensaje();
+      }
+    }
+
+    function crearFlor() {
+      const flor = document.createElement('div');
+      flor.className = 'flor';
+      flor.style.left = Math.random() * window.innerWidth + 'px';
+      document.body.appendChild(flor);
+    }
+
+    function mostrarMensaje() {
+      const mensaje = document.createElement('div');
+      mensaje.className = 'mensaje';
+      mensaje.innerText = mensajes[Math.floor(Math.random() * mensajes.length)];
+      document.body.appendChild(mensaje);
+
+      setTimeout(() => mensaje.remove(), 3000);
+    }
+  </script>
+
+</body>
+</html>
